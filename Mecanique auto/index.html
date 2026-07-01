@@ -1,0 +1,248 @@
+﻿<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MécaExpert — Maîtrisez le Moteur de Voiture</title>
+  <meta name="description" content="Plateforme d'apprentissage progressif de la mécanique automobile. Du zéro absolu à l'expertise théorique, avec quiz, badges et certificat." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Rajdhani:wght@500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div id="loader" class="loader-overlay">
+  <div class="loader-content">
+    <div class="loader-engine"><div class="piston"></div><div class="piston"></div><div class="piston"></div><div class="piston"></div></div>
+    <p class="loader-text">Démarrage du moteur…</p>
+    <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+  </div>
+</div>
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#hero" class="logo"><span class="logo-icon">⚙️</span><span class="logo-text">Méca<strong>Expert</strong></span></a>
+    <nav class="header-nav" id="headerNav">
+      <a href="#parcours" class="nav-link">Parcours</a>
+      <a href="#cycle4temps" class="nav-link">Cycle 4T</a>
+      <a href="#simulateur" class="nav-link">Simulateur</a>
+      <a href="#glossaire" class="nav-link">Glossaire</a>
+      <a href="#ressources" class="nav-link">Ressources</a>
+    </nav>
+    <div class="header-actions">
+      <div class="global-progress" title="Progression globale">
+        <span class="progress-label" id="globalProgressLabel">0%</span>
+        <div class="progress-ring-sm">
+          <svg width="36" height="36" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--border)" stroke-width="3"/>
+            <circle cx="18" cy="18" r="14" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="88" stroke-dashoffset="88" id="ringProgress" stroke-linecap="round" transform="rotate(-90 18 18)"/>
+          </svg>
+        </div>
+      </div>
+      <button class="theme-toggle" id="themeToggle" title="Changer de thème"><span id="themeIcon">☀️</span></button>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <span class="logo-text">⚙️ MécaExpert</span>
+    <button class="sidebar-close" id="sidebarClose">✕</button>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="#parcours" class="sidebar-link">📚 Parcours</a>
+    <a href="#cycle4temps" class="sidebar-link">🔄 Cycle 4 Temps</a>
+    <a href="#simulateur" class="sidebar-link">🔧 Simulateur</a>
+    <a href="#glossaire" class="sidebar-link">📖 Glossaire</a>
+    <a href="#ressources" class="sidebar-link">📥 Ressources</a>
+  </nav>
+  <div class="sidebar-badges" id="sidebarBadges">
+    <h4>🏆 Badges obtenus</h4>
+    <div class="badges-grid" id="badgesGrid"></div>
+  </div>
+</aside>
+<div class="overlay" id="overlayBg"></div>
+<section id="hero" class="hero-section">
+  <div class="hero-bg"><div class="hero-particles" id="heroParticles"></div></div>
+  <div class="hero-content">
+    <div class="hero-badge-pill">🚀 Plateforme pédagogique automobile N°1</div>
+    <h1 class="hero-title">De <span class="grad">Zéro</span> à<br/><span class="grad">Expert</span> en Moteur</h1>
+    <p class="hero-subtitle">Maîtrisez le cœur de votre voiture grâce à un parcours progressif, des quiz interactifs, des animations et un certificat de fin de parcours.</p>
+    <div class="hero-stats">
+      <div class="stat-item"><span class="stat-num">8</span><span class="stat-label">Modules</span></div>
+      <div class="stat-item"><span class="stat-num">40+</span><span class="stat-label">Quiz</span></div>
+      <div class="stat-item"><span class="stat-num">12</span><span class="stat-label">Badges</span></div>
+      <div class="stat-item"><span class="stat-num">~6h</span><span class="stat-label">de contenu</span></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#parcours" class="btn btn-primary btn-lg">🚗 Commencer le parcours</a>
+      <a href="#cycle4temps" class="btn btn-ghost btn-lg">🔄 Voir l'animation</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="engine-3d-wrapper">
+      <div class="engine-block">
+        <div class="engine-top"></div>
+        <div class="engine-cylinders">
+          <div class="cylinder c1"><div class="piston-anim"></div></div>
+          <div class="cylinder c2"><div class="piston-anim"></div></div>
+          <div class="cylinder c3"><div class="piston-anim"></div></div>
+          <div class="cylinder c4"><div class="piston-anim"></div></div>
+        </div>
+        <div class="engine-base"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="parcours" class="section parcours-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📚 Apprentissage structuré</span>
+      <h2 class="section-title">Votre parcours d'expertise</h2>
+      <p class="section-sub">8 modules progressifs, du plus simple au plus pointu. Chaque module se déverrouille automatiquement.</p>
+    </div>
+    <div class="progress-dashboard">
+      <div class="progress-dashboard-inner">
+        <div class="progress-info"><span>Progression globale</span><span id="progPercent">0 / 8 modules</span></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div class="progress-xp"><span>⚡ XP :</span><span id="xpCounter">0</span><span>/ 800</span></div>
+    </div>
+    <div class="modules-grid" id="modulesGrid"></div>
+  </div>
+</section>
+<div class="module-modal-overlay" id="moduleModalOverlay">
+  <div class="module-modal" id="moduleModal">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+</div>
+<section id="cycle4temps" class="section cycle-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🔄 Animation interactive</span>
+      <h2 class="section-title">Le Cycle à 4 Temps</h2>
+      <p class="section-sub">Comprenez visuellement comment votre moteur transforme l'essence en mouvement.</p>
+    </div>
+    <div class="cycle-wrapper">
+      <div class="cycle-animation-box">
+        <div class="cylinder-diagram" id="cylinderDiagram">
+          <div class="valve intake-valve" id="intakeValve"></div>
+          <div class="valve exhaust-valve" id="exhaustValve"></div>
+          <div class="spark-plug" id="sparkPlug"><div class="spark-flash" id="sparkFlash"></div></div>
+          <div class="cylinder-body">
+            <div class="gas-mix" id="gasMix"></div>
+            <div class="flame-effect" id="flameEffect"></div>
+            <div class="exhaust-smoke" id="exhaustSmoke"></div>
+            <div class="piston-vis" id="pistonVis">
+              <div class="piston-body"><div class="piston-rings"></div></div>
+              <div class="connecting-rod" id="connectingRod"></div>
+            </div>
+          </div>
+          <div class="crankshaft-diag"><div class="crank-circle" id="crankCircle"><div class="crank-pin"></div></div></div>
+          <div class="valve-label left">Admission</div>
+          <div class="valve-label right">Échappement</div>
+        </div>
+        <div class="cycle-controls">
+          <button class="btn btn-primary" id="cyclePlayBtn">▶ Animer</button>
+          <button class="btn btn-ghost" id="cyclePrevBtn">⏮ Précédent</button>
+          <button class="btn btn-ghost" id="cycleNextBtn">Suivant ⏭</button>
+          <div class="speed-control">
+            <label>Vitesse :</label>
+            <input type="range" id="speedRange" min="0.5" max="3" step="0.5" value="1" />
+            <span id="speedLabel">1×</span>
+          </div>
+        </div>
+      </div>
+      <div class="cycle-info-panel">
+        <div class="cycle-steps">
+          <div class="cycle-step active" data-step="0"><span class="step-num">1</span><div class="step-content"><h4>Admission</h4><p>Le piston descend, la soupape s'ouvre : le mélange entre.</p></div></div>
+          <div class="cycle-step" data-step="1"><span class="step-num">2</span><div class="step-content"><h4>Compression</h4><p>Soupapes fermées, le piston comprime le mélange.</p></div></div>
+          <div class="cycle-step" data-step="2"><span class="step-num">3</span><div class="step-content"><h4>Combustion</h4><p>La bougie enflamme le mélange, le piston est repoussé.</p></div></div>
+          <div class="cycle-step" data-step="3"><span class="step-num">4</span><div class="step-content"><h4>Échappement</h4><p>Soupape d'échappement ouverte, gaz brûlés évacués.</p></div></div>
+        </div>
+        <div class="cycle-current-info" id="cycleCurrentInfo">
+          <div class="cycle-badge" id="cycleBadge">⬇️ Temps 1 : Admission</div>
+          <div class="cycle-detail" id="cycleDetail"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="simulateur" class="section simulator-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">🔧 Simulateur interactif</span>
+      <h2 class="section-title">Simulateur de Panne</h2>
+      <p class="section-sub">Que se passe-t-il quand une pièce tombe en panne ? Sélectionnez un composant et observez les effets.</p>
+    </div>
+    <div class="simulator-wrapper">
+      <div class="simulator-selector"><h3>🔍 Choisissez une panne :</h3><div class="failure-list" id="failureList"></div></div>
+      <div class="simulator-result" id="simulatorResult"><div class="sim-placeholder"><div class="sim-placeholder-icon">🚗</div><p>Sélectionnez une panne pour voir ses effets…</p></div></div>
+    </div>
+  </div>
+</section>
+<section id="glossaire" class="section glossary-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📖 Référence rapide</span>
+      <h2 class="section-title">Glossaire Interactif</h2>
+      <p class="section-sub">Recherchez instantanément la définition de n'importe quel terme technique.</p>
+    </div>
+    <div class="glossary-search"><input type="text" id="glossarySearch" placeholder="🔍 Rechercher un terme…" class="glossary-input" /></div>
+    <div class="glossary-grid" id="glossaryGrid"></div>
+  </div>
+</section>
+<section id="ressources" class="section resources-section">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">📥 Téléchargements</span>
+      <h2 class="section-title">Ressources & Supports de Cours</h2>
+      <p class="section-sub">Tous les supports pour approfondir votre apprentissage.</p>
+    </div>
+    <div class="resources-grid">
+      <div class="resource-card"><div class="resource-icon">📄</div><h3>Guide complet du moteur</h3><p>Résumé de tous les modules en 20 pages illustrées.</p><span class="resource-meta">PDF · 2.4 Mo</span><button class="btn btn-primary" onclick="downloadResource('guide-moteur')">📥 Télécharger</button></div>
+      <div class="resource-card"><div class="resource-icon">🗺️</div><h3>Schéma annoté du moteur</h3><p>Poster haute résolution avec toutes les pièces légendées.</p><span class="resource-meta">PNG · 4K · 8 Mo</span><button class="btn btn-primary" onclick="downloadResource('schema-moteur')">📥 Télécharger</button></div>
+      <div class="resource-card"><div class="resource-icon">🃏</div><h3>Flashcards de révision</h3><p>50 cartes question/réponse pour mémoriser l'essentiel.</p><span class="resource-meta">PDF · 1.1 Mo</span><button class="btn btn-primary" onclick="downloadResource('flashcards')">📥 Télécharger</button></div>
+      <div class="resource-card"><div class="resource-icon">📊</div><h3>Tableau de diagnostic</h3><p>Guide symptôme → cause → solution en tableau croisé.</p><span class="resource-meta">PDF · 0.8 Mo</span><button class="btn btn-primary" onclick="downloadResource('diagnostic')">📥 Télécharger</button></div>
+    </div>
+  </div>
+</section>
+<div class="cert-overlay" id="certOverlay">
+  <div class="cert-modal" id="certModal">
+    <button class="cert-close" id="certClose">✕</button>
+    <div class="certificate" id="certificate">
+      <div class="cert-header"><div class="cert-logo">⚙️ MécaExpert</div><div class="cert-stars">★ ★ ★ ★ ★</div></div>
+      <div class="cert-body">
+        <p class="cert-presents">certifie que</p>
+        <h2 class="cert-name" id="certName">Étudiant(e)</h2>
+        <p class="cert-text">a complété avec succès le <strong>Parcours Expert en Moteur Automobile</strong> et a démontré une maîtrise théorique complète de tous les modules.</p>
+        <div class="cert-modules"><div class="cert-module-list" id="certModuleList"></div></div>
+      </div>
+      <div class="cert-footer"><div class="cert-date">Date : <span id="certDate"></span></div><div class="cert-seal">🏆 Expert Certifié</div><div class="cert-score">Score : <span id="certScore"></span></div></div>
+    </div>
+    <div class="cert-actions">
+      <input type="text" id="certNameInput" placeholder="Votre nom / prénom" class="cert-name-input" />
+      <button class="btn btn-primary" onclick="generateCertificate()">🎓 Générer mon certificat</button>
+      <button class="btn btn-ghost" onclick="printCertificate()">🖨️ Imprimer</button>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="logo">⚙️ MécaExpert</div><p>La plateforme d'apprentissage de la mécanique automobile la plus complète et la plus pédagogique.</p></div>
+      <div class="footer-links"><h4>Parcours</h4><a href="#parcours">Modules</a><a href="#cycle4temps">Cycle 4T</a><a href="#simulateur">Simulateur</a></div>
+      <div class="footer-links"><h4>Ressources</h4><a href="#glossaire">Glossaire</a><a href="#ressources">Téléchargements</a></div>
+      <div class="footer-progress-card">
+        <h4>Votre progression</h4>
+        <div class="footer-progress-bar"><div class="footer-progress-fill" id="footerProgressFill"></div></div>
+        <p id="footerProgressText">0% complété</p>
+        <button class="btn btn-primary" style="margin-top:1rem" onclick="openCertificate()">🎓 Mon certificat</button>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>© 2025 MécaExpert — Fait avec ❤️ pour les passionnés de mécanique</p></div>
+  </div>
+</footer>
+<div class="toast-container" id="toastContainer"></div>
+<script src="app.js"></script>
+</body>
+</html>
